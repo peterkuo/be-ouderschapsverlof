@@ -1,0 +1,1562 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "be-ouderschapsverlof",
+  "cases": [
+    {
+      "id": "be-01-fifth-std-20m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "KB-1997-10-29",
+        "RVA-Barema-2026-09-01",
+        "RVA-T19"
+      ],
+      "derivation": [
+        "1/5 standard 20m: RVA €183.20 gross / €151.79 net × 20 = €3,035.80; €4,000 gross drop €800 × 50% = €400 net drop -> €2,150 + €151.79 = €2,301.79 (90.27%)"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "standard",
+        "leaveMonths": "20",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "20",
+        "unpaidLeaveMonths": "0",
+        "rvaMonthlyGrossCents": "18320",
+        "rvaMonthlyNetCents": "15179",
+        "rvaTotalGrossCents": "366400",
+        "rvaTotalNetCents": "303580",
+        "vlaamseMonths": "0",
+        "vlaamseTotalNetCents": "0",
+        "estimatedReducedWorkNetCents": "215000",
+        "combinedMonthlyNetWithVlaamseCents": "230179",
+        "netMonthlyGapCents": "-24821",
+        "netRetentionBps": "9027",
+        "totalLeaveNetIncomeCents": "4603580"
+      }
+    },
+    {
+      "id": "be-02-full-single-elev-4m-vl",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01",
+        "VL-Zorgkrediet-2026-07-01"
+      ],
+      "derivation": [
+        "Full single-parent elevated 4m + VL premie: RVA €1,653.69 × 4 = €6,614.76; VL €232.42 × 4 = €929.68; monthly net €1,886.11 (80.26%), 4m total €7,544.44"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "single_parent_elevated",
+        "leaveMonths": "4",
+        "bornBefore20120308": "0",
+        "childAgeYears": "2",
+        "childDisabled": "0",
+        "seniorityMonths": "18",
+        "employerConsent": "0",
+        "includeFlemishPremie": "1",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3500.00",
+        "currentNetEur": "2350.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "4",
+        "rvaMonthlyGrossCents": "184008",
+        "rvaMonthlyNetCents": "165369",
+        "rvaTotalNetCents": "661476",
+        "vlaamseMonths": "4",
+        "vlaamseMonthlyGrossCents": "26115",
+        "vlaamseMonthlyNetCents": "23242",
+        "vlaamseTotalNetCents": "92968",
+        "estimatedReducedWorkNetCents": "0",
+        "combinedMonthlyNetWithVlaamseCents": "188611",
+        "netRetentionBps": "8026",
+        "totalLeaveNetIncomeCents": "754444"
+      }
+    },
+    {
+      "id": "be-03-half-std-8m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01",
+        "RVA-T19"
+      ],
+      "derivation": [
+        "1/2 standard 8m: RVA €540.03 gross / €447.42 net × 8 = €3,579.36; €3,600/2 = €1,800 × 55% = €990 drop -> €1,360 + €447.42 = €1,807.42 (76.91%)"
+      ],
+      "input": {
+        "mode": "half",
+        "familyStatus": "standard",
+        "leaveMonths": "8",
+        "bornBefore20120308": "0",
+        "childAgeYears": "6",
+        "childDisabled": "0",
+        "seniorityMonths": "36",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3600.00",
+        "currentNetEur": "2350.00",
+        "marginalTaxRateBps": "4500"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "8",
+        "rvaMonthlyGrossCents": "54003",
+        "rvaMonthlyNetCents": "44742",
+        "rvaTotalGrossCents": "432024",
+        "rvaTotalNetCents": "357936",
+        "estimatedReducedWorkNetCents": "136000",
+        "combinedMonthlyNetWithVlaamseCents": "180742",
+        "netRetentionBps": "7691",
+        "totalLeaveNetIncomeCents": "1445936"
+      }
+    },
+    {
+      "id": "be-04-tenth-single-elev-pre2012-40m-vl",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "KB-1997-10-29",
+        "RVA-Barema-2026-09-01",
+        "VL-Zorgkrediet-2026-07-01"
+      ],
+      "derivation": [
+        "1/10 single-parent elevated 40m, disabled age 15, born < 2012-03-08: 30 paid RVA × €152.45 = €4,573.50; 12 VL × €38.74 = €464.88; 40 × €2,260 = €90,400; total €95,438.38"
+      ],
+      "input": {
+        "mode": "tenth",
+        "familyStatus": "single_parent_elevated",
+        "leaveMonths": "40",
+        "bornBefore20120308": "1",
+        "childAgeYears": "15",
+        "childDisabled": "1",
+        "seniorityMonths": "60",
+        "employerConsent": "1",
+        "includeFlemishPremie": "1",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3800.00",
+        "currentNetEur": "2450.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "30",
+        "unpaidLeaveMonths": "10",
+        "rvaMonthlyGrossCents": "18400",
+        "rvaMonthlyNetCents": "15245",
+        "rvaTotalNetCents": "457350",
+        "vlaamseMonths": "12",
+        "vlaamseMonthlyGrossCents": "4353",
+        "vlaamseMonthlyNetCents": "3874",
+        "vlaamseTotalNetCents": "46488",
+        "estimatedReducedWorkNetCents": "226000",
+        "combinedMonthlyNetWithVlaamseCents": "245119",
+        "combinedMonthlyNetRvaOnlyCents": "241245",
+        "totalLeaveNetIncomeCents": "9543838"
+      }
+    },
+    {
+      "id": "be-05-fifth-single-elev-10m-zero-net",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01"
+      ],
+      "derivation": [
+        "1/5 single-parent elevated 10m = €304.90 × 10 = €3,049.00; zero currentNet -> netRetentionAvailable=false"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "single_parent_elevated",
+        "leaveMonths": "10",
+        "bornBefore20120308": "0",
+        "childAgeYears": "3",
+        "childDisabled": "0",
+        "seniorityMonths": "15",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "0.00",
+        "currentNetEur": "0.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "10",
+        "rvaMonthlyGrossCents": "36801",
+        "rvaMonthlyNetCents": "30490",
+        "rvaTotalNetCents": "304900",
+        "netRetentionAvailable": false,
+        "netRetentionBps": "0"
+      }
+    },
+    {
+      "id": "be-06-fifth-single-inter-10m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01"
+      ],
+      "derivation": [
+        "1/5 intermediate single 10m: €246.37 gross / €204.12 net × 10 = €2,041.20"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "single_intermediate",
+        "leaveMonths": "10",
+        "bornBefore20120308": "0",
+        "childAgeYears": "3",
+        "childDisabled": "0",
+        "seniorityMonths": "15",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "0.00",
+        "currentNetEur": "0.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "10",
+        "rvaMonthlyGrossCents": "24637",
+        "rvaMonthlyNetCents": "20412",
+        "rvaTotalNetCents": "204120",
+        "netRetentionAvailable": false
+      }
+    },
+    {
+      "id": "be-07-full-std-4m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01"
+      ],
+      "derivation": [
+        "Full-time standard 4m: €1,080.08 gross / €970.67 net × 4 = €3,882.68; retention 97067/210000 = 46.22%"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "4",
+        "bornBefore20120308": "0",
+        "childAgeYears": "1",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3000.00",
+        "currentNetEur": "2100.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "4",
+        "rvaMonthlyGrossCents": "108008",
+        "rvaMonthlyNetCents": "97067",
+        "rvaMonthlyTaxCents": "10941",
+        "rvaTotalGrossCents": "432032",
+        "rvaTotalNetCents": "388268",
+        "estimatedReducedWorkNetCents": "0",
+        "combinedMonthlyNetWithVlaamseCents": "97067",
+        "netRetentionBps": "4622"
+      }
+    },
+    {
+      "id": "be-08-full-std-pre2012-4m-3paid",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "KB-1997-10-29",
+        "RVA-T19"
+      ],
+      "derivation": [
+        "2012-03-08 cutoff: Full-time 4m -> 3 paid × €970.67 = €2,912.01, 1 unpaid"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "4",
+        "bornBefore20120308": "1",
+        "childAgeYears": "16",
+        "childDisabled": "1",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3000.00",
+        "currentNetEur": "2100.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaCapMonths": "3",
+        "paidRvaMonths": "3",
+        "unpaidLeaveMonths": "1",
+        "rvaTotalNetCents": "291201"
+      }
+    },
+    {
+      "id": "be-09-half-single-elev-8m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01"
+      ],
+      "derivation": [
+        "Half-time single-parent elevated 8m: €920.04 gross / €762.26 net × 8 = €6,098.08"
+      ],
+      "input": {
+        "mode": "half",
+        "familyStatus": "single_parent_elevated",
+        "leaveMonths": "8",
+        "bornBefore20120308": "0",
+        "childAgeYears": "5",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3200.00",
+        "currentNetEur": "2200.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "8",
+        "rvaMonthlyGrossCents": "92004",
+        "rvaMonthlyNetCents": "76226",
+        "rvaTotalNetCents": "609808",
+        "estimatedReducedWorkNetCents": "140000",
+        "combinedMonthlyNetWithVlaamseCents": "216226"
+      }
+    },
+    {
+      "id": "be-10-half-std-pre2012-8m-6paid",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "KB-1997-10-29",
+        "RVA-T19"
+      ],
+      "derivation": [
+        "2012-03-08 cutoff: Half-time 8m -> 6 paid × €447.42 = €2,684.52, 2 unpaid"
+      ],
+      "input": {
+        "mode": "half",
+        "familyStatus": "standard",
+        "leaveMonths": "8",
+        "bornBefore20120308": "1",
+        "childAgeYears": "16",
+        "childDisabled": "1",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3200.00",
+        "currentNetEur": "2200.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaCapMonths": "6",
+        "paidRvaMonths": "6",
+        "unpaidLeaveMonths": "2",
+        "rvaTotalNetCents": "268452"
+      }
+    },
+    {
+      "id": "be-11-half-flex-3m-with-consent",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-T19"
+      ],
+      "derivation": [
+        "Half-time 1m flexible block (3m) allowed with employerConsent=1: 3 × €447.42 = €1,342.26, 1.5 FTE"
+      ],
+      "input": {
+        "mode": "half",
+        "familyStatus": "standard",
+        "leaveMonths": "3",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "1",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3200.00",
+        "currentNetEur": "2200.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "3",
+        "rvaTotalNetCents": "134226",
+        "fteTenthsUsed": "15"
+      }
+    },
+    {
+      "id": "be-12-fifth-std-pre2012-20m-15paid",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "KB-1997-10-29",
+        "RVA-T19"
+      ],
+      "derivation": [
+        "2012-03-08 cutoff: 1/5 20m -> 15 paid × €151.79 = €2,276.85, 5 unpaid"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "standard",
+        "leaveMonths": "20",
+        "bornBefore20120308": "1",
+        "childAgeYears": "16",
+        "childDisabled": "1",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaCapMonths": "15",
+        "paidRvaMonths": "15",
+        "unpaidLeaveMonths": "5",
+        "rvaTotalNetCents": "227685"
+      }
+    },
+    {
+      "id": "be-13-tenth-std-40m-consent",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01"
+      ],
+      "derivation": [
+        "1/10 standard 40m with consent: €91.60 gross / €75.90 net × 40 = €3,036.00; €2,350 + €75.90 = €2,425.90"
+      ],
+      "input": {
+        "mode": "tenth",
+        "familyStatus": "standard",
+        "leaveMonths": "40",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "1",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "40",
+        "rvaMonthlyGrossCents": "9160",
+        "rvaMonthlyNetCents": "7590",
+        "rvaTotalNetCents": "303600",
+        "estimatedReducedWorkNetCents": "235000",
+        "combinedMonthlyNetWithVlaamseCents": "242590"
+      }
+    },
+    {
+      "id": "be-14-tenth-single-inter-20m-consent",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01"
+      ],
+      "derivation": [
+        "1/10 intermediate single 20m: €123.18 gross / €102.06 net × 20 = €2,041.20"
+      ],
+      "input": {
+        "mode": "tenth",
+        "familyStatus": "single_intermediate",
+        "leaveMonths": "20",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "1",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "paidRvaMonths": "20",
+        "rvaMonthlyGrossCents": "12318",
+        "rvaMonthlyNetCents": "10206",
+        "rvaTotalNetCents": "204120",
+        "fteTenthsUsed": "20"
+      }
+    },
+    {
+      "id": "be-15-tenth-no-consent-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-T19"
+      ],
+      "derivation": [
+        "1/10 without employer consent -> ineligible, €0 RVA & €0 VL"
+      ],
+      "input": {
+        "mode": "tenth",
+        "familyStatus": "standard",
+        "leaveMonths": "10",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "1",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": false,
+        "consentEligible": false,
+        "paidRvaMonths": "0",
+        "rvaMonthlyNetCents": "0",
+        "vlaamseMonths": "0"
+      }
+    },
+    {
+      "id": "be-16-age-11-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-T19"
+      ],
+      "derivation": [
+        "Child age 11 (< 12) eligible -> 1m full €970.67"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "1",
+        "bornBefore20120308": "0",
+        "childAgeYears": "11",
+        "childDisabled": "0",
+        "seniorityMonths": "12",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3000.00",
+        "currentNetEur": "2100.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "ageEligible": true,
+        "rvaTotalNetCents": "97067"
+      }
+    },
+    {
+      "id": "be-17-age-12-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-T19"
+      ],
+      "derivation": [
+        "Child age 12 without disability -> ineligible, €0 RVA"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "4",
+        "bornBefore20120308": "0",
+        "childAgeYears": "12",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3000.00",
+        "currentNetEur": "2100.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": false,
+        "ageEligible": false,
+        "rvaMonthlyGrossCents": "0",
+        "rvaMonthlyNetCents": "0",
+        "rvaTotalNetCents": "0"
+      }
+    },
+    {
+      "id": "be-18-disabled-age-20-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-T19"
+      ],
+      "derivation": [
+        "Disabled child age 20 (< 21) eligible -> 2m full €1,941.34"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "2",
+        "bornBefore20120308": "1",
+        "childAgeYears": "20",
+        "childDisabled": "1",
+        "seniorityMonths": "12",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3000.00",
+        "currentNetEur": "2100.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "ageEligible": true,
+        "paidRvaMonths": "2",
+        "rvaTotalNetCents": "194134"
+      }
+    },
+    {
+      "id": "be-19-disabled-age-21-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-T19"
+      ],
+      "derivation": [
+        "Disabled child age 21 -> ineligible, €0 RVA"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "2",
+        "bornBefore20120308": "1",
+        "childAgeYears": "21",
+        "childDisabled": "1",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3000.00",
+        "currentNetEur": "2100.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": false,
+        "ageEligible": false,
+        "rvaTotalNetCents": "0"
+      }
+    },
+    {
+      "id": "be-20-seniority-12m-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOD-WASO"
+      ],
+      "derivation": [
+        "Exact 12m seniority -> eligible, 5m × €151.79 = €758.95"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "standard",
+        "leaveMonths": "5",
+        "bornBefore20120308": "0",
+        "childAgeYears": "5",
+        "childDisabled": "0",
+        "seniorityMonths": "12",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "seniorityEligible": true,
+        "paidRvaMonths": "5",
+        "rvaTotalNetCents": "75895"
+      }
+    },
+    {
+      "id": "be-21-seniority-11m-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOD-WASO"
+      ],
+      "derivation": [
+        "Seniority 11m (< 12m) -> ineligible, €0 RVA"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "standard",
+        "leaveMonths": "5",
+        "bornBefore20120308": "0",
+        "childAgeYears": "5",
+        "childDisabled": "0",
+        "seniorityMonths": "11",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": false,
+        "seniorityEligible": false,
+        "rvaTotalNetCents": "0"
+      }
+    },
+    {
+      "id": "be-22-vl-brussels-excluded",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "VL-Zorgkrediet-2026-07-01"
+      ],
+      "derivation": [
+        "Brussels workplace (vlaamsGewestWorkplace=0) excluded from Flemish premie -> RVA €3,882.68, VL €0"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "4",
+        "bornBefore20120308": "0",
+        "childAgeYears": "2",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "1",
+        "vlaamsGewestWorkplace": "0",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3500.00",
+        "currentNetEur": "2350.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "rvaTotalNetCents": "388268",
+        "vlaamseMonths": "0",
+        "vlaamseMonthlyNetCents": "0",
+        "vlaamseTotalNetCents": "0"
+      }
+    },
+    {
+      "id": "be-23-vl-single-supplement-full",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "VL-Zorgkrediet-2026-07-01"
+      ],
+      "derivation": [
+        "VL full-time + single supplement: €232.42 + €57.33 = €289.75/mo × 4 = €1,159.00"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "single_parent_elevated",
+        "leaveMonths": "4",
+        "bornBefore20120308": "0",
+        "childAgeYears": "2",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "1",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "1",
+        "currentGrossEur": "3500.00",
+        "currentNetEur": "2350.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "vlaamseMonths": "4",
+        "vlaamseMonthlyGrossCents": "32557",
+        "vlaamseMonthlyNetCents": "28975",
+        "vlaamseTotalNetCents": "115900",
+        "combinedMonthlyNetWithVlaamseCents": "194344"
+      }
+    },
+    {
+      "id": "be-24-vl-fifth-12m-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "VL-Zorgkrediet-2026-07-01"
+      ],
+      "derivation": [
+        "VL 1/5 thematic leave capped at 12m out of 20m: 12 × €77.47 = €929.64; RVA €3,035.80 + VL €929.64 = €3,965.44"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "standard",
+        "leaveMonths": "20",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "1",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "vlaamseMonths": "12",
+        "vlaamseMonthlyGrossCents": "8705",
+        "vlaamseMonthlyNetCents": "7747",
+        "vlaamseTotalNetCents": "92964",
+        "totalBenefitsNetCents": "396544"
+      }
+    },
+    {
+      "id": "be-25-vl-remaining-6m-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "VL-Zorgkrediet-2026-07-01"
+      ],
+      "derivation": [
+        "VL 1/2 capped by remainingZorgkredietMonths=6: 6 × €154.95 = €929.70"
+      ],
+      "input": {
+        "mode": "half",
+        "familyStatus": "standard",
+        "leaveMonths": "8",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "1",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "6",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3600.00",
+        "currentNetEur": "2350.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "vlaamseMonths": "6",
+        "vlaamseMonthlyGrossCents": "17410",
+        "vlaamseMonthlyNetCents": "15495",
+        "vlaamseTotalNetCents": "92970"
+      }
+    },
+    {
+      "id": "be-26-vl-zero-remaining-0m",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "VL-Zorgkrediet-2026-07-01"
+      ],
+      "derivation": [
+        "VL remainingZorgkredietMonths=0 -> €0.00"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "4",
+        "bornBefore20120308": "0",
+        "childAgeYears": "2",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "1",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "0",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "3500.00",
+        "currentNetEur": "2350.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "vlaamseMonths": "0",
+        "vlaamseMonthlyNetCents": "0",
+        "vlaamseTotalNetCents": "0"
+      }
+    },
+    {
+      "id": "be-27-marginal-0pct-full-drop",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "LAW-SPEC-3.3"
+      ],
+      "derivation": [
+        "Marginal 0%: €800 gross drop -> €800 net drop -> €1,750 + €151.79 = €1,901.79"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "standard",
+        "leaveMonths": "5",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "0"
+      },
+      "expected": {
+        "eligible": true,
+        "grossSalaryDropCents": "80000",
+        "estimatedNetSalaryDropCents": "80000",
+        "estimatedReducedWorkNetCents": "175000",
+        "combinedMonthlyNetWithVlaamseCents": "190179"
+      }
+    },
+    {
+      "id": "be-28-marginal-65pct-max",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "LAW-SPEC-3.3"
+      ],
+      "derivation": [
+        "Marginal 65%: €800 × 35% = €280 net drop -> €2,270 + €151.79 = €2,421.79"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "standard",
+        "leaveMonths": "5",
+        "bornBefore20120308": "0",
+        "childAgeYears": "4",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "6500"
+      },
+      "expected": {
+        "eligible": true,
+        "grossSalaryDropCents": "80000",
+        "estimatedNetSalaryDropCents": "28000",
+        "estimatedReducedWorkNetCents": "227000",
+        "combinedMonthlyNetWithVlaamseCents": "242179"
+      }
+    },
+    {
+      "id": "be-29-single-age-boundary-warning",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-T19"
+      ],
+      "derivation": [
+        "Single-parent elevated age 11 + 20m crosses age 12 -> singleParentAgeBoundaryWarning=true"
+      ],
+      "input": {
+        "mode": "fifth",
+        "familyStatus": "single_parent_elevated",
+        "leaveMonths": "20",
+        "bornBefore20120308": "0",
+        "childAgeYears": "11",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "4000.00",
+        "currentNetEur": "2550.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "singleParentAgeBoundaryWarning": true,
+        "rvaMonthlyNetCents": "30490"
+      }
+    },
+    {
+      "id": "be-30-full-zero-salary-na-retention",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-rva-2026-09",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "RVA-Barema-2026-09-01"
+      ],
+      "derivation": [
+        "Full-time 4m with €0 salary: RVA €970.67/mo × 4 = €3,882.68, netRetentionAvailable=false"
+      ],
+      "input": {
+        "mode": "full",
+        "familyStatus": "standard",
+        "leaveMonths": "4",
+        "bornBefore20120308": "0",
+        "childAgeYears": "2",
+        "childDisabled": "0",
+        "seniorityMonths": "24",
+        "employerConsent": "0",
+        "includeFlemishPremie": "0",
+        "vlaamsGewestWorkplace": "1",
+        "remainingZorgkredietMonths": "12",
+        "includeFlemishSingleSupplement": "0",
+        "currentGrossEur": "0.00",
+        "currentNetEur": "0.00",
+        "marginalTaxRateBps": "5000"
+      },
+      "expected": {
+        "eligible": true,
+        "rvaMonthlyNetCents": "97067",
+        "rvaTotalNetCents": "388268",
+        "netRetentionAvailable": false,
+        "netRetentionBps": "0"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "5000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "4,000.00",
+        null
+      ],
+      "extra": [
+        [
+          "4000.00",
+          400000
+        ],
+        [
+          "2550.50",
+          255050
+        ],
+        [
+          "50000.00",
+          5000000
+        ],
+        [
+          "50000.01",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "abc",
+          null
+        ]
+      ],
+      "basis": "BE-EUR-AMOUNT: Strict EUR eurocents parser (2 decimals, ungrouped, unsigned, 0..50,000.00)"
+    },
+    "fields": {
+      "currentGrossField": {
+        "field": "currentGrossEur",
+        "outputId": "combinedMonthlyNetWithVlaamseCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "4000.00",
+          230179
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "4000.123",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ]
+        ],
+        "basis": "Current monthly gross salary accepts 0..50,000.00 EUR and must be >= currentNetEur"
+      },
+      "currentNetField": {
+        "field": "currentNetEur",
+        "outputId": "combinedMonthlyNetWithVlaamseCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "2550.00",
+          230179
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "4000.01",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Current monthly net salary accepts 0..currentGrossEur"
+      },
+      "leaveMonthsField": {
+        "field": "leaveMonths",
+        "outputId": "rvaTotalNetCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "20",
+          303580
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "21",
+            null
+          ],
+          [
+            "7",
+            null
+          ],
+          [
+            "5.5",
+            null
+          ]
+        ],
+        "basis": "RVA T19: 1/5 leaveMonths must be a multiple of 5 in [5..20]"
+      },
+      "childAgeField": {
+        "field": "childAgeYears",
+        "outputId": "rvaMonthlyNetCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "4",
+          15179
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "26",
+            null
+          ],
+          [
+            "4.5",
+            null
+          ]
+        ],
+        "basis": "Child age accepts integer 0..25 years"
+      },
+      "seniorityField": {
+        "field": "seniorityMonths",
+        "outputId": "rvaMonthlyNetCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "24",
+          15179
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "601",
+            null
+          ],
+          [
+            "12.5",
+            null
+          ]
+        ],
+        "basis": "Seniority months accepts integer 0..600"
+      },
+      "remainingZkField": {
+        "field": "remainingZorgkredietMonths",
+        "outputId": "vlaamseTotalNetCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "12",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ]
+        ],
+        "basis": "Flemish zorgkrediet remaining credit accepts integer 0..12 months"
+      },
+      "marginalField": {
+        "field": "marginalTaxRateBps",
+        "outputId": "combinedMonthlyNetWithVlaamseCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "5000",
+          230179
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "6501",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Marginal combined RSZ + tax rate accepts integer 0..6500 bps (0%..65%)"
+      },
+      "modeEnumField": {
+        "field": "mode",
+        "outputId": "rvaMonthlyNetCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "fifth",
+          15179
+        ],
+        "cases": [
+          [
+            "quarter",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "RVA T19: Leave mode enum accepts full, half, fifth, tenth"
+      },
+      "familyEnumField": {
+        "field": "familyStatus",
+        "outputId": "rvaMonthlyNetCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "standard",
+          15179
+        ],
+        "cases": [
+          [
+            "widowed",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "RVA Barema: Family status enum accepts standard, single_parent_elevated, single_intermediate"
+      },
+      "bornCutoffEnumField": {
+        "field": "bornBefore20120308",
+        "outputId": "paidRvaMonths",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "0",
+          20
+        ],
+        "cases": [
+          [
+            "yes",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "KB 1997-10-29: 2012-03-08 cutoff flag accepts 0 or 1"
+      }
+    },
+    "boundaries": {
+      "childAge12Boundary": {
+        "field": "childAgeYears",
+        "outputId": "rvaMonthlyNetCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          "11",
+          15179
+        ],
+        "at": [
+          "12",
+          0
+        ],
+        "after": [
+          "13",
+          0
+        ],
+        "basis": "RVA T19: Parental leave must start before child turns 12"
+      },
+      "seniority12Boundary": {
+        "field": "seniorityMonths",
+        "outputId": "rvaMonthlyNetCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          "11",
+          0
+        ],
+        "at": [
+          "12",
+          15179
+        ],
+        "after": [
+          "13",
+          15179
+        ],
+        "basis": "FOD WASO: Private sector requires >= 12 months seniority in past 15 months"
+      },
+      "disabledAge21Boundary": {
+        "field": "childAgeYears",
+        "outputId": "rvaMonthlyNetCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "childDisabled": "1",
+            "childAgeYears": "20"
+          },
+          15179
+        ],
+        "at": [
+          {
+            "childDisabled": "1",
+            "childAgeYears": "21"
+          },
+          0
+        ],
+        "after": [
+          {
+            "childDisabled": "1",
+            "childAgeYears": "22"
+          },
+          0
+        ],
+        "basis": "RVA T19: Disabled child age limit extends to < 21 years"
+      },
+      "zorgkredietRemainingBoundary": {
+        "field": "remainingZorgkredietMonths",
+        "outputId": "vlaamseTotalNetCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "includeFlemishPremie": "1",
+            "remainingZorgkredietMonths": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "includeFlemishPremie": "1",
+            "remainingZorgkredietMonths": "1"
+          },
+          7747
+        ],
+        "after": [
+          {
+            "includeFlemishPremie": "1",
+            "remainingZorgkredietMonths": "12"
+          },
+          92964
+        ],
+        "basis": "Vlaanderen.be: Zorgkrediet aanmoedigingspremie capped at remaining 0..12 months"
+      }
+    }
+  }
+}

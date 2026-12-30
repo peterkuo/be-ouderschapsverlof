@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="nl-BE" data-region="BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Belgische RVA/ONEM ouderschapsverlof calculator 2026 (voltijds, 1/2, 1/5, 1/10 · barema 1 sep 2026), verhoogd alleenstaandentarief, Vlaamse aanmoedigingspremie zorgkrediet &amp; nettobehoud — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ouderschapsverlof &amp; RVA Uitkering België (2026)">
+  <meta property="og:description" content="Exacte BigInt 2026 RVA/ONEM ouderschapsverlof barema's (voltijds, 1/2, 1/5, 1/10), verhoogd eenoudergezin-tarief, Vlaamse aanmoedigingspremie &amp; vereenvoudigde nettobehoud-schatting — volledig offline.">
+  <title>Ouderschapsverlof &amp; RVA Uitkering</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="BE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 2v1h16v-1l-2-2V9a6 6 0 0 0-6-6Z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
+          <strong id="appTitle" data-text="appTitle">Ouderschapsverlof &amp; RVA Uitkering</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">BE · Sep 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langBtn" type="button" class="icon-btn" aria-label="Switch language NL/EN" dir="ltr">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Ongedaan maken" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Opnieuw uitvoeren" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Deel link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hulp en instellingen" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">RVA/ONEM barema vanaf 1 sep 2026 (+2% spilindex) &amp; Vlaamse aanmoedigingspremie vanaf 1 jul 2026. Controleer nieuwe 2027-indexering op rva.be.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerMsg" data-text="storageRecoveryMsg">Opgeslagen gegevens zijn beschadigd of onleesbaar. Werkt op veilige standaardwaarden.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Opgeslagen data wissen</button>
+      <button id="dismissStorageBtn" type="button" class="btn-ghost" data-text="storageDismissBtn" hidden>Sluiten</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Onverwachte fout. Herstel invoer of herlaad de pagina.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Herstel</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Secties">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultaat</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Invoer</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Geschat maandelijks netto-inkomen tijdens verlof</span>
+          <span id="statusPill" class="status-pill" data-status="ok" data-text="statusEligible">Recht op RVA-uitkering</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">€2.301,79</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">90,27% nettobehoud · −€248,21/mnd · 1/5 (20m)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barWorkLabel">Deeltijdloon</span>
+            <div class="bar-track"><span id="barWorkFill" class="bar-fill is-info" style="width:93%"></span></div>
+            <strong id="barWorkVal" class="bar-val num" dir="ltr">€2.150,00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barRvaLabel">RVA (netto)</span>
+            <div class="bar-track"><span id="barRvaFill" class="bar-fill is-winner" style="width:7%"></span></div>
+            <strong id="barRvaVal" class="bar-val num accent-text" dir="ltr">€151,79</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barVlLabel">Vlaamse premie</span>
+            <div class="bar-track"><span id="barVlFill" class="bar-fill is-warn" style="width:0%"></span></div>
+            <strong id="barVlVal" class="bar-val num" dir="ltr">€0,00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTotalLabel">Totaal / mnd</span>
+            <div class="bar-track"><span id="barTotalFill" class="bar-fill is-net" style="width:100%"></span></div>
+            <strong id="barTotalVal" class="bar-val num" dir="ltr">€2.301,79</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRvaMoLabel">Officiële RVA / maand</span>
+            <strong id="rvaMoOut" class="num accent-text" dir="ltr">€151,79</strong>
+            <small id="rvaMoSub" class="cell-sub num" dir="ltr">Bruto €183,20 · BV 17,15%</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiVlMoLabel">Vlaamse premie / maand</span>
+            <strong id="vlMoOut" class="num" dir="ltr">€0,00</strong>
+            <small id="vlMoSub" class="cell-sub num" dir="ltr">Uitgeschakeld (optioneel)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRvaTotLabel">Totaal RVA + Vlaams (netto)</span>
+            <strong id="benefitsTotOut" class="num accent-text" dir="ltr">€3.035,80</strong>
+            <small id="benefitsTotSub" class="cell-sub num" dir="ltr">20 betaalde RVA-mnd · 4,0 VTE</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRetentionLabel">Nettobehoud (schatting)</span>
+            <strong id="retentionOut" class="num" dir="ltr">90,27%</strong>
+            <small id="retentionSub" class="cell-sub num" dir="ltr">Totaal verlof: €46.035,80</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Wettelijk barema &amp; schatting nettobehoud</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Actief barema</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowPaidMonths">Betaalde RVA-maanden vs verlofduur</td>
+                <td id="paidMonthsOut" class="num" dir="ltr">20 / 20 mnd betaald (0 onbetaald)</td>
+              </tr>
+              <tr>
+                <td data-text="rowRvaGrossTax">RVA bruto / bedrijfsvoorheffing</td>
+                <td id="rvaGrossTaxOut" class="num" dir="ltr">€183,20 bruto − €31,41 BV = €151,79 netto</td>
+              </tr>
+              <tr>
+                <td data-text="rowVlStatus">Vlaamse aanmoedigingspremie (zorgkrediet)</td>
+                <td id="vlStatusOut" class="num" dir="ltr">Niet actief (actief in Vlaams Gewest in 2026)</td>
+              </tr>
+              <tr>
+                <td data-text="rowSalaryEst">Schatting netto loondaling (marginaal)</td>
+                <td id="salaryEstOut" class="num" dir="ltr">Bruto −€800,00 → Netto −€400,00 (50,00% marg.)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Kopieer samenvatting</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Exporteer CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Afdrukken A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Delen</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Scenario meesturen</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Stelsel, gezinssituatie &amp; loonschatting</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Herstel</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Snelkeuze scenario's">
+          <button id="presetFifthBtn" type="button" class="chip-btn is-active" data-text="presetFifth">1/5 Woensdag vrij</button>
+          <button id="presetSingleFullBtn" type="button" class="chip-btn" data-text="presetSingleFull">Alleenst. Voltijds + VL</button>
+          <button id="presetHalfBtn" type="button" class="chip-btn" data-text="presetHalf">1/2 Halftijds (8m)</button>
+          <button id="presetTenthOldBtn" type="button" class="chip-btn" data-text="presetTenthOld">1/10 Kind &lt; 2012</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="modeLabel">Opnamevorm (privésector, vooraf voltijds)</span>
+            <select id="modeIn">
+              <option value="full" data-text="modeFull">Voltijds (0% werken · max 4m · 10,13% BV)</option>
+              <option value="half" data-text="modeHalf">Halftijds 1/2 (50% werken · max 8m · 17,15% BV)</option>
+              <option value="fifth" selected data-text="modeFifth">1/5 (80% werken · max 20m · 17,15% BV)</option>
+              <option value="tenth" data-text="modeTenth">1/10 (90% werken · max 40m · akkoord vereist)</option>
+            </select>
+          </label>
+
+          <label class="field span-2">
+            <span data-text="familyLabel">Gezinssituatie (RVA-tarief)</span>
+            <select id="familyStatusIn">
+              <option value="standard" selected data-text="familyStd">Standaard (samenwonend / gehuwd)</option>
+              <option value="single_parent_elevated" data-text="familySingleElev">Alleenwonend met eigen kind(eren) ten laste (verhoogd)</option>
+              <option value="single_intermediate" data-text="familySingleInter">Alleenwonend (tussentarief 1/5 &amp; 1/10)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="leaveMonthsLabel">Opgenomen maanden (wettelijk blok)</span>
+            <input id="leaveMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="20" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="childAgeLabel">Leeftijd kind bij start (jaren)</span>
+            <input id="childAgeIn" type="text" inputmode="numeric" autocomplete="off" value="4" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="seniorityLabel">Anciënniteit bij werkgever (mnd in laatste 15m)</span>
+            <input id="seniorityIn" type="text" inputmode="numeric" autocomplete="off" value="24" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="consentLabel">Akkoord werkgever (verplicht bij 1/10 &amp; 1/2 per 1m)</span>
+            <select id="employerConsentIn">
+              <option value="0" selected data-text="consentNo">Nee / niet aangevraagd</option>
+              <option value="1" data-text="consentYes">Ja (akkoord of stilzwijgend na 1 maand)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="bornCutoffLabel">Kind geboren/geadopteerd vóór 8 maart 2012?</span>
+            <select id="bornBefore2012In">
+              <option value="0" selected data-text="flagNo">Nee (vanaf 08/03/2012 — volledige duur betaald)</option>
+              <option value="1" data-text="flagYesPre2012">Ja (vóór 08/03/2012 — laatste VTE-maand onbetaald)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="childDisabledLabel">Kind met erkende handicap (≥66% / 4pt p1 / 9pt)?</span>
+            <select id="childDisabledIn">
+              <option value="0" selected data-text="disabledNo">Nee (leeftijdsgrens &lt; 12 jaar)</option>
+              <option value="1" data-text="disabledYes">Ja (leeftijdsgrens &lt; 21 jaar)</option>
+            </select>
+          </label>
+        </div>
+
+        <details id="salaryDetails" class="sub-panel" open>
+          <summary data-text="salarySectionTitle">Nettobehoud-schatting (vereenvoudigd · geen loonbrief)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="grossLabel">Huidig voltijds brutoloon (€/mnd)</span>
+              <input id="currentGrossIn" type="text" inputmode="decimal" autocomplete="off" value="4000.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="netLabel">Huidig voltijds nettoloon (€/mnd)</span>
+              <input id="currentNetIn" type="text" inputmode="decimal" autocomplete="off" value="2550.00" dir="ltr">
+            </label>
+            <label class="field span-2">
+              <span data-text="marginalLabel">Geschat marginaal tarief RSZ + belasting (%)</span>
+              <input id="marginalRateIn" type="text" inputmode="decimal" autocomplete="off" value="50.00" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="vlDetails" class="sub-panel">
+          <summary data-text="vlSectionTitle">Vlaamse aanmoedigingspremie (Zorgkrediet · actief in 2026)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="vlIncludeLabel">Vlaamse aanmoedigingspremie toepassen (Vlaams Gewest + betaalde RVA C62, 12m doorlopend contract &amp; voorafgaande tewerkstellingsbreuk)?</span>
+              <select id="includeVlIn">
+                <option value="0" selected data-text="vlNo">Nee</option>
+                <option value="1" data-text="vlYes">Ja (privésector · max 12 maanden)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="vlWorkplaceLabel">Hoofdtewerkstelling in Vlaams Gewest?</span>
+              <select id="vlaamsGewestIn">
+                <option value="1" selected data-text="vlWorkplaceYes">Ja (Vlaams Gewest — komt in aanmerking)</option>
+                <option value="0" data-text="vlWorkplaceNo">Nee (Brussel of Wallonië — uitgesloten)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="vlRemainingLabel">Resterend Vlaams zorgkrediet (0–12 mnd)</span>
+              <input id="remainingZkIn" type="text" inputmode="numeric" autocomplete="off" value="12" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="vlSingleSuppLabel">Vlaamse toeslag alleenstaanden (+€57,33 netto)?</span>
+              <select id="vlSingleSuppIn">
+                <option value="0" selected data-text="vlSuppNo">Nee (enkel basispremie)</option>
+                <option value="1" data-text="vlSuppYes">Ja (indien alleenwonend)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Officiële RVA-uitkeringen (barema 01/09/2026) en Vlaamse premies (01/07/2026) zijn exact. De netto loondaling is een vereenvoudigde marginale schatting (exclusief eindafrekening personenbelasting, maaltijdcheques en bedrijfswagen).</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Ongedaan maken</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Hulp, bronnen &amp; privacy</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Sluiten">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Officiële Belgische bronnen</h3>
+        <p data-text="sourcesBody">KB van 29 oktober 1997 (eJustice); RVA Infoblad T19 &amp; Barema Thematische Verloven Privésector (01/09/2026, BV 10,13% voltijds / 17,15% deeltijds); ONEM barèmes; FOD WASO werk.belgie.be; Vlaamse Overheid Aanmoedigingspremie Zorgkrediet (01/07/2026, 11% BV, Vlaams Gewest).</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Wettelijk barema vs schatting</h3>
+        <p data-text="assumptionsBody">Vast tariefmoment (RVA 01/09/2026 &amp; Vlaanderen 01/07/2026) in exacte BigInt-eurocenten. Voor kinderen geboren vóór 08/03/2012 is de 4e VTE-maand onbetaald (3/4, 6/8, 15/20, 30/40 betaalde maanden). Het verhoogd alleenstaandentarief stopt de maand nadat het kind 12 (of 21) jaar wordt.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Invoer lokaal bewaren op dit toestel (standaard uit)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Bewaar op dit toestel</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Wis bewaarde gegevens</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">App bijwerken</button>
+        <p data-text="browserUpdates">De app controleert online automatisch op updates.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="be-ouderschapsverlof-offline.html" data-text="downloadOffline">Download offline HTML</a>
+        <p data-text="downloadHelp">Bewaar één zelfstandig HTML-bestand dat volledig offline werkt.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">Alle versies</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">Alle TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=be-ouderschapsverlof" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
