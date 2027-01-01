@@ -932,6 +932,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </div>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">Alle TaiOne WebApps</a>
         <span>·</span>
@@ -962,7 +963,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1077,7 +1078,8 @@ const messages = {
     errCorruptStorage: 'Opgeslagen gegevens zijn ongeldig. Klik op "Opgeslagen data wissen" in de balk bovenaan.',
     noticeAgeBoundary: 'Let op (T19): Het verhoogd alleenstaandentarief stopt de maand nadat het kind 12 (of 21) jaar wordt; totaalbedragen zijn een schatting op basis van het vaste starttarief.',
     noticePre2012: 'Kind geboren vóór 08/03/2012: de laatste VTE-maand is onbetaald door de RVA.',
-    noticeBrusselsVl: 'Vlaamse aanmoedigingspremie vereist een hoofdtewerkstelling in het Vlaams Gewest (Brussel/Wallonië uitgesloten).'
+    noticeBrusselsVl: 'Vlaamse aanmoedigingspremie vereist een hoofdtewerkstelling in het Vlaams Gewest (Brussel/Wallonië uitgesloten).',
+    shareApp: "Deel deze app"
   },
   en: {
     appTitle: 'Belgium Parental Leave & RVA Allowance',
@@ -1188,7 +1190,8 @@ const messages = {
     errCorruptStorage: 'Saved data is invalid. Click "Reset saved data" in the banner above.',
     noticeAgeBoundary: 'Note (T19): Single-parent elevated RVA rate stops the month after the child turns 12 (or 21); totals shown are a fixed-starting-tier estimate.',
     noticePre2012: 'Child born before 2012-03-08: the final FTE month is unpaid by RVA.',
-    noticeBrusselsVl: 'Flemish aanmoedigingspremie requires a primary workplace in Vlaams Gewest (Brussels/Wallonia excluded).'
+    noticeBrusselsVl: 'Flemish aanmoedigingspremie requires a primary workplace in Vlaams Gewest (Brussels/Wallonia excluded).',
+    shareApp: "Share this app"
   }
 };
 
@@ -10667,6 +10670,20 @@ if (isNodeCjs) {
     evaluateRuntimeWithDrafts
   };
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>

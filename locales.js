@@ -110,7 +110,8 @@ const messages = {
     errCorruptStorage: 'Opgeslagen gegevens zijn ongeldig. Klik op "Opgeslagen data wissen" in de balk bovenaan.',
     noticeAgeBoundary: 'Let op (T19): Het verhoogd alleenstaandentarief stopt de maand nadat het kind 12 (of 21) jaar wordt; totaalbedragen zijn een schatting op basis van het vaste starttarief.',
     noticePre2012: 'Kind geboren vóór 08/03/2012: de laatste VTE-maand is onbetaald door de RVA.',
-    noticeBrusselsVl: 'Vlaamse aanmoedigingspremie vereist een hoofdtewerkstelling in het Vlaams Gewest (Brussel/Wallonië uitgesloten).'
+    noticeBrusselsVl: 'Vlaamse aanmoedigingspremie vereist een hoofdtewerkstelling in het Vlaams Gewest (Brussel/Wallonië uitgesloten).',
+    shareApp: "Deel deze app"
   },
   en: {
     appTitle: 'Belgium Parental Leave & RVA Allowance',
@@ -221,7 +222,8 @@ const messages = {
     errCorruptStorage: 'Saved data is invalid. Click "Reset saved data" in the banner above.',
     noticeAgeBoundary: 'Note (T19): Single-parent elevated RVA rate stops the month after the child turns 12 (or 21); totals shown are a fixed-starting-tier estimate.',
     noticePre2012: 'Child born before 2012-03-08: the final FTE month is unpaid by RVA.',
-    noticeBrusselsVl: 'Flemish aanmoedigingspremie requires a primary workplace in Vlaams Gewest (Brussels/Wallonia excluded).'
+    noticeBrusselsVl: 'Flemish aanmoedigingspremie requires a primary workplace in Vlaams Gewest (Brussels/Wallonia excluded).',
+    shareApp: "Share this app"
   }
 };
 
